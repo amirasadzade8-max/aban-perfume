@@ -1,5 +1,5 @@
 /* گالری عطر آبان — offline-first service worker */
-const CACHE = 'aban-perfume-v1';
+const CACHE = 'aban-perfume-v2';
 const ASSETS = [
   './',
   './index.html',
