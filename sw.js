@@ -1,5 +1,6 @@
-/* گالری عطر آبان — offline-first service worker */
-const CACHE = 'aban-perfume-v5';
+/* گالری عطر آبان — offline-first service worker
+   v6: HTML navigations are network-first (fresh fixes when online), assets cache-first. */
+const CACHE = 'aban-perfume-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -8,10 +9,17 @@ const ASSETS = [
   './icon-512.png'
 ];
 
+function isHtmlRequest(req) {
+  if (req.mode === 'navigate') return true;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return false;
+  return url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(ASSETS))
+      .then((cache) => cache.addAll(ASSETS.map((url) => new Request(url, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -28,6 +36,30 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
+  /* HTML: network-first, so customers scanning the QR always get the latest page
+     when online; fall back to the cached page when offline. */
+  if (isHtmlRequest(req)) {
+    event.respondWith(
+      fetch(req, { cache: 'no-store' })
+        .then((res) => {
+          if (res && res.ok && new URL(req.url).origin === self.location.origin) {
+            const copyForReq = res.clone();
+            const copyForIndex = req.mode === 'navigate' ? res.clone() : null;
+            caches.open(CACHE).then((cache) => {
+              cache.put(req, copyForReq);
+              if (copyForIndex) cache.put('./index.html', copyForIndex);
+            });
+          }
+          return res;
+        })
+        .catch(() => caches.match(req, { ignoreSearch: true })
+          .then((hit) => hit || caches.match('./index.html'))
+          .then((hit) => hit || caches.match('./')))
+    );
+    return;
+  }
+
+  /* Static assets: cache-first, then network and update cache. */
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then((hit) => {
       if (hit) return hit;
@@ -38,8 +70,6 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE).then((cache) => cache.put(req, copy));
         }
         return res;
-      }).catch(() => {
-        if (req.mode === 'navigate') return caches.match('./index.html');
       });
     })
   );
