@@ -1,7 +1,7 @@
 /* گالری عطر آبان — offline-first service worker
-   v9: HTML navigations are network-first (fresh fixes when online), assets cache-first.
+   v10: require admin approval before customer purchase stamps count; HTML navigations are network-first (fresh fixes when online), assets cache-first.
    Cross-origin requests (e.g. the Apps Script publicCatalog JSONP) are never intercepted or cached. */
-const CACHE = 'aban-perfume-v9';
+const CACHE = 'aban-perfume-v10';
 const ASSETS = [
   './',
   './index.html',

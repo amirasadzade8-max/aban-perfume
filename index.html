@@ -945,6 +945,15 @@
     background: #FDF6E7; color: #6E5220; border: 1px solid #E9D3A4;
     display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
   }
+  .stamp-notice.ok {
+    background: #E7F4EE; color: #145A4C; border-color: #9CCDBB;
+  }
+  .stamp-pending {
+    margin: 0 0 12px; border-radius: var(--r-part); padding: 10px 12px; font-size: 13px; line-height: 1.7;
+    background: #FDF6E7; color: #6E5220; border: 1px solid #E9D3A4;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .stamp-pending .glyph { flex: none; width: 19px; height: 19px; }
   .follow-hero {
     display: flex; align-items: center; gap: 12px; border-radius: var(--r-card); padding: 14px 14px;
     background: linear-gradient(140deg, #C13584 0%, #8A3CC4 52%, #4F5BD5 100%); color: #FFFFFF;
@@ -1240,6 +1249,7 @@
         </div>
         <div class="stamp-row" id="stampRow"></div>
         <div class="stamp-msg" id="stampMsg" role="status"></div>
+        <div class="stamp-pending" id="stampPending" role="status" hidden></div>
         <div class="stamp-notice" id="stampNotice" hidden></div>
         <button class="big-action" id="stampBtn" type="button">ثبت خرید</button>
       </div>
@@ -2271,14 +2281,21 @@
   }
 
   /* ================= زیرصفحه‌های خانه: باشگاه مشتریان + تخفیف فالو اینستا =================
-     Phase 2 (v9): both features are wired to the live Apps Script JSONP endpoints
+     Phase 2 (v10): both features are wired to the live Apps Script JSONP endpoints
      (publicCustomerStatus / publicRegisterPurchase / publicRedeemLoyaltyDiscount / publicFollowSubmit).
+     ثبت خرید مشتری فقط «درخواست» می‌سازد و بعد از تأیید مدیریت مهر می‌شود، پس هیچ مهری
+     خوش‌بینانه (نه آنلاین و نه آفلاین) اضافه نمی‌شود.
      localStorage (aban_ui_preview_*) is kept as an offline-first cache: the page paints from it
      immediately and silently falls back to it on any offline/timeout/error. */
   var LOYALTY_KEY = "aban_ui_preview_loyalty";
   var FOLLOW_KEY = "aban_ui_preview_follow";
   var currentSubView = null;
   var loyaltyNotice = null;
+  var MSG_REQUEST_SENT = "درخواست ثبت خرید شما ارسال شد — پس از بررسی و تأیید مدیریت ثبت می‌شود.";
+  var MSG_PENDING_TODAY = "درخواست ثبت خرید امروز شما در انتظار تأیید مدیریت است.";
+  var MSG_PENDING_OTHER = "یک درخواست ثبت خرید دیگر شما در انتظار تأیید مدیریت است.";
+  var MSG_ALREADY_APPROVED_TODAY = "امروز خریدت ثبت شده — هر روز فقط یک مهر ثبت می‌شه.";
+  var MSG_OFFLINE_REGISTER = "ارتباط با فروشگاه برقرار نشد — اینترنت را چک کن و دوباره «ثبت خرید» را بزن.";
   var followResultKind = null;
   var loyaltyBusy = false;
   var followBusy = false;
@@ -2401,6 +2418,8 @@
       totalPurchases: Number(p.totalPurchases) || 0,
       lastPurchase: p.lastPurchase ? String(p.lastPurchase) : "",
       todayStamped: !!p.todayStamped,
+      pendingToday: !!p.pendingToday,
+      pendingCount: Math.max(0, Number(p.pendingCount) || 0),
       syncedAt: p.syncedAt || ""
     };
   }
@@ -2418,6 +2437,8 @@
     prof.totalPurchases = Number(cust.totalPurchases) || 0;
     prof.lastPurchase = cust.lastPurchase ? String(cust.lastPurchase) : "";
     prof.todayStamped = !!cust.todayStamped;
+    prof.pendingToday = !!cust.pendingToday;
+    prof.pendingCount = Math.max(0, Number(cust.pendingCount) || 0);
     if (prof.todayStamped) prof.lastStampDay = todayKey();
     else if (prof.lastStampDay === todayKey()) prof.lastStampDay = null;
     prof.syncedAt = String(new Date().getTime());
@@ -2484,20 +2505,48 @@
         msg.appendChild(document.createTextNode("هنوز خریدی ثبت نشده — ۴ خرید تا ۲۰٪ تخفیف"));
       }
     }
+    var pendingEl = $("stampPending");
+    if (pendingEl) {
+      pendingEl.innerHTML = "";
+      if (prof.pendingToday === true) {
+        pendingEl.hidden = false;
+        pendingEl.appendChild(glyph("info"));
+        pendingEl.appendChild(document.createTextNode(MSG_PENDING_TODAY));
+      } else if (prof.pendingCount > 0) {
+        pendingEl.hidden = false;
+        pendingEl.appendChild(glyph("info"));
+        pendingEl.appendChild(document.createTextNode(MSG_PENDING_OTHER));
+      } else {
+        pendingEl.hidden = true;
+      }
+    }
     var btn = $("stampBtn");
     if (btn) {
       btn.className = "big-action" + (n === 4 ? " redeem" : "");
-      btn.disabled = loyaltyBusy;
-      btn.textContent = loyaltyBusy ? "در حال ثبت…" : (n === 4 ? "استفاده از تخفیف و شروع دوره جدید" : "ثبت خرید");
+      if (loyaltyBusy) {
+        btn.disabled = true;
+        btn.textContent = "در حال ثبت…";
+      } else if (n === 4) {
+        btn.disabled = false;
+        btn.textContent = "استفاده از تخفیف و شروع دوره جدید";
+      } else if (prof.pendingToday === true) {
+        btn.disabled = true;
+        btn.textContent = "در انتظار تأیید مدیریت";
+      } else {
+        btn.disabled = false;
+        btn.textContent = "ثبت خرید";
+      }
     }
     var notice = $("stampNotice");
     if (notice) {
       notice.innerHTML = "";
       if (loyaltyNotice) {
         notice.hidden = false;
+        notice.className = "stamp-notice" + (loyaltyNotice === MSG_REQUEST_SENT ? " ok" : "");
         notice.appendChild(make("span", "stamp-notice-text", loyaltyNotice));
       } else {
         notice.hidden = true;
+        notice.className = "stamp-notice";
       }
     }
   }
@@ -2518,7 +2567,7 @@
     if (samePerson) {
       saveLoyalty(prev);
     } else {
-      saveLoyalty({ name: name, phone: phoneTrim ? phone : "", stamps: 0, lastStampDay: null, todayStamped: false, totalPurchases: 0, lastPurchase: "" });
+      saveLoyalty({ name: name, phone: phoneTrim ? phone : "", stamps: 0, lastStampDay: null, todayStamped: false, pendingToday: false, pendingCount: 0, totalPurchases: 0, lastPurchase: "" });
     }
     loyaltyNotice = null;
     if ($("loyaltyName")) $("loyaltyName").value = "";
@@ -2531,8 +2580,14 @@
     var prof = loyaltyProfile();
     if (!prof || prof.stamps >= 4 || loyaltyBusy) return;
     var today = todayKey();
+    /* درخواست امروز در انتظار تأیید است — درخواست تکراری نمی‌فرستیم */
+    if (prof.pendingToday === true) {
+      loyaltyNotice = MSG_PENDING_TODAY;
+      renderLoyalty();
+      return;
+    }
     if (prof.todayStamped === true || prof.lastStampDay === today) {
-      loyaltyNotice = "امروز خریدت ثبت شده — هر روز فقط یک مهر ثبت می‌شه.";
+      loyaltyNotice = MSG_ALREADY_APPROVED_TODAY;
       renderLoyalty();
       return;
     }
@@ -2542,7 +2597,14 @@
       loyaltyBusy = false;
       if (!err && payload && payload.ok === true && payload.customer) {
         applyServerCustomer(payload.customer);
-        loyaltyNotice = payload.alreadyToday ? "امروز خریدت ثبت شده — هر روز فقط یک مهر ثبت می‌شه." : null;
+        /* هیچ مهر طلایی‌ای خوش‌بینانه اضافه نمی‌شود؛ فقط پیام سرور نشان داده می‌شود */
+        if (payload.alreadyToday) {
+          loyaltyNotice = payload.pendingToday ? MSG_PENDING_TODAY : MSG_ALREADY_APPROVED_TODAY;
+        } else if (payload.pending) {
+          loyaltyNotice = payload.message || MSG_REQUEST_SENT;
+        } else {
+          loyaltyNotice = null;
+        }
         renderLoyalty();
         return;
       }
@@ -2551,18 +2613,8 @@
         renderLoyalty();
         return;
       }
-      /* offline / timeout -> graceful fallback to the local cache (same rules as before) */
-      var p2 = loyaltyProfile();
-      if (!p2 || p2.stamps >= 4) { renderLoyalty(); return; }
-      if (p2.lastStampDay === today) {
-        loyaltyNotice = "امروز خریدت ثبت شده — هر روز فقط یک مهر ثبت می‌شه.";
-        renderLoyalty();
-        return;
-      }
-      p2.stamps += 1;
-      p2.lastStampDay = today;
-      saveLoyalty(p2);
-      loyaltyNotice = null;
+      /* offline / timeout -> فقط پیام تمیز؛ هیچ مهری بدون تأیید مدیریت ثبت نمی‌شود */
+      loyaltyNotice = MSG_OFFLINE_REGISTER;
       renderLoyalty();
     });
   }
