@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B2036">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
 <title>گالری عطر آبان</title>
 <style>
   :root {
@@ -752,6 +750,266 @@
   }
   .btn-soft:active { background: #EEF2F5; }
   .res-chip { background: #FFFFFF; color: #3A5066; }
+
+  /* ---------- خانه: دو دکمه بزرگ بالای صفحه (باشگاه مشتریان + تخفیف فالو اینستا) ---------- */
+  .hero-actions {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 4px; min-width: 0;
+  }
+  .hero-action {
+    position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+    gap: 6px; width: 100%; min-width: 0; min-height: 118px; padding: 14px 14px 13px;
+    border: none; border-radius: var(--r-card); text-align: right; overflow: hidden;
+    transition: transform .12s ease-out;
+  }
+  .hero-action:active { transform: scale(.975); }
+  .hero-action-loyalty {
+    background: linear-gradient(140deg, #F8E6C1 0%, #EFD294 55%, #E4BC6A 100%);
+    color: #0B2036; box-shadow: 0 8px 22px rgb(4 12 24 / .38), inset 0 0 0 1px rgb(11 32 54 / .10);
+  }
+  .hero-action-follow {
+    background: linear-gradient(140deg, #C13584 0%, #8A3CC4 52%, #4F5BD5 100%);
+    color: #FFFFFF; box-shadow: 0 8px 22px rgb(4 12 24 / .38);
+  }
+  .hero-action-ico { width: 34px; height: 34px; display: flex; align-items: center; justify-content: flex-start; flex: none; }
+  .hero-action-ico svg { width: 30px; height: 30px; display: block; }
+  .hero-action-loyalty .hero-action-ico { color: #0B2036; }
+  .hero-action-follow .hero-action-ico { color: #FFFFFF; }
+  .hero-action-title { font-size: 17.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; }
+  .hero-action-sub { font-size: 12px; font-weight: 600; line-height: 1.55; text-wrap: balance; }
+  .hero-action-loyalty .hero-action-sub { color: #243C54; }
+  .hero-action-follow .hero-action-sub { color: #F3EEFF; }
+  @media (max-width: 339px) {
+    .hero-actions { grid-template-columns: 1fr; }
+  }
+  @media (min-width: 760px) {
+    .hero-actions { max-width: 640px; }
+  }
+
+  /* ---------- ارتباط با ما (پایین خانه) ---------- */
+  .contact-block { margin-top: 22px; min-width: 0; }
+  .contact-title { margin: 0 2px 10px; font-size: 16px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.01em; }
+  .contact-ig {
+    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px;
+    padding: 10px 14px; border-radius: var(--r-card); background: #FFFFFF; color: #0B2036;
+    border: 1px solid rgb(11 32 54 / .08); box-shadow: 0 4px 16px rgb(4 12 24 / .24);
+    text-decoration: none; transition: transform .12s ease-out;
+  }
+  .contact-ig:active { transform: scale(.985); }
+  .contact-ig-ico { width: 34px; height: 34px; flex: none; display: flex; align-items: center; justify-content: center; }
+  .contact-ig-ico svg { width: 32px; height: 32px; display: block; }
+  .contact-ig-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .contact-ig-label { font-size: 15.5px; font-weight: 750; line-height: 1.4; }
+  .contact-ig-handle { font-size: 12.5px; color: #3A5066; direction: ltr; text-align: right; }
+  .contact-ig .contact-go { color: #4B98B3; width: 20px; height: 20px; }
+  .contact-row2 { display: flex; align-items: stretch; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .contact-channel {
+    flex: 1 1 0; min-width: 96px; min-height: 54px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 8px 10px; border-radius: var(--r-card); background: #FFFFFF; color: #0B2036;
+    border: 1px solid rgb(11 32 54 / .08); box-shadow: 0 4px 16px rgb(4 12 24 / .24);
+    text-decoration: none; font-size: 14px; font-weight: 700;
+    transition: transform .12s ease-out;
+  }
+  .contact-channel:active { transform: scale(.97); }
+  .contact-channel svg { width: 25px; height: 25px; flex: none; display: block; }
+  .contact-channel.wa svg { color: #1FA855; }
+  .contact-channel.tg svg { color: #2299D6; }
+  .contact-phone {
+    flex: 1.25 1 0; min-width: 140px; min-height: 54px; display: inline-flex; align-items: center; justify-content: center;
+    padding: 8px 12px; border-radius: var(--r-card); background: #FFFFFF; color: #0B2036;
+    border: 1px solid rgb(11 32 54 / .08); box-shadow: 0 4px 16px rgb(4 12 24 / .24);
+    text-decoration: none; font-size: 16.5px; font-weight: 800; letter-spacing: .02em;
+    direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums;
+    transition: transform .12s ease-out;
+  }
+  .contact-phone:active { transform: scale(.97); }
+  @media (max-width: 359px) {
+    .contact-row2 { flex-direction: column; }
+  }
+
+  /* ---------- زیرصفحه‌ها: باشگاه مشتریان + تخفیف فالو اینستا ---------- */
+  .sub-view { padding: 2px 14px calc(32px + var(--safe-bottom)); min-height: 60vh; }
+  .sub-inner { max-width: 620px; margin: 0 auto; min-width: 0; }
+  .sub-bar {
+    position: sticky; top: 0; z-index: 5; background: var(--ground);
+    display: flex; align-items: center; gap: 10px; padding: 10px 0 8px;
+  }
+  .sub-bar-title { color: #FFFFFF; font-size: 16px; font-weight: 800; }
+  .sub-bar .back-btn { flex: none; }
+  @media (min-width: 760px) {
+    .sub-view { padding-left: max(14px, calc((100vw - 760px) / 2)); padding-right: max(14px, calc((100vw - 760px) / 2)); }
+  }
+
+  .loyalty-hero {
+    background: linear-gradient(140deg, #F8E6C1 0%, #EFD294 60%, #E4BC6A 100%);
+    color: #0B2036; border-radius: var(--r-card); padding: 14px 14px;
+    box-shadow: 0 6px 20px rgb(4 12 24 / .34); display: flex; align-items: center; gap: 12px;
+  }
+  .loyalty-hero-badge {
+    width: 46px; height: 46px; border-radius: 14px; background: #0B2036; color: #F8E6C1;
+    display: flex; align-items: center; justify-content: center; flex: none;
+  }
+  .loyalty-hero-badge svg { width: 26px; height: 26px; display: block; }
+  .loyalty-hero-text { flex: 1 1 auto; min-width: 0; }
+  .loyalty-h2 { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.35; }
+  .loyalty-lead { margin: 3px 0 0; font-size: 13px; line-height: 1.65; color: #243C54; }
+  .loyalty-lead strong { font-weight: 800; color: #0B2036; }
+
+  .form-card {
+    background: #FFFFFF; color: #0B2036; border: 1px solid rgb(11 32 54 / .08);
+    box-shadow: 0 4px 16px rgb(4 12 24 / .24); border-radius: var(--r-card);
+    padding: 14px 14px 16px; margin-top: 10px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .field-label { font-size: 14px; font-weight: 750; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .field-opt { font-size: 11px; font-weight: 600; color: #3A5066; background: #EEF2F5; border-radius: var(--r-pill); padding: 2px 8px; }
+  .field-req { font-size: 11px; font-weight: 700; color: #8A4B1E; background: #FBEEDC; border-radius: var(--r-pill); padding: 2px 8px; }
+  .field-input {
+    width: 100%; min-height: 50px; border: 1px solid rgb(11 32 54 / .14); border-radius: var(--r-part);
+    background: #EEF2F5; color: #0B2036; padding: 0 14px; font-size: 16px; font-weight: 600;
+    appearance: none; -webkit-appearance: none;
+  }
+  .field-input::placeholder { color: #546678; font-weight: 500; }
+  .field-input:focus { outline: none; background: #FFFFFF; box-shadow: 0 0 0 2px var(--key) inset; }
+  .field-hint { font-size: 11.5px; color: #3A5066; line-height: 1.6; }
+  .form-error {
+    margin: 0; font-size: 13px; font-weight: 650; color: #A32626; background: #FDECEC;
+    border: 1px solid rgb(192 57 57 / .22); border-radius: var(--r-part); padding: 9px 12px; line-height: 1.6;
+  }
+  .big-btn {
+    min-height: 56px; font-size: 16px; font-weight: 800;
+    background: linear-gradient(135deg, #1E4E73 0%, #2F6088 100%); color: #FFFFFF;
+  }
+  .big-action {
+    width: 100%; min-height: 62px; border: none; border-radius: var(--r-card);
+    background: linear-gradient(135deg, #1E4E73 0%, #2F6088 100%); color: #FFFFFF;
+    font-size: 17.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 6px 18px rgb(4 12 24 / .28); transition: transform .12s ease-out;
+  }
+  .big-action:active { transform: scale(.98); }
+  .big-action.redeem {
+    background: linear-gradient(135deg, #F8E6C1 0%, #E4BC6A 100%); color: #0B2036;
+    font-size: 15.5px; line-height: 1.5; padding: 10px 12px;
+    box-shadow: 0 6px 18px rgb(4 12 24 / .28), inset 0 0 0 1px rgb(11 32 54 / .12);
+  }
+
+  .member-card {
+    display: flex; align-items: center; gap: 12px; background: #FFFFFF; color: #0B2036;
+    border: 1px solid rgb(11 32 54 / .08); box-shadow: 0 4px 16px rgb(4 12 24 / .24);
+    border-radius: var(--r-card); padding: 12px 14px; margin-top: 10px;
+  }
+  .member-avatar {
+    width: 46px; height: 46px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center;
+    background: #0B2036; color: #F8E6C1; font-size: 19px; font-weight: 800;
+  }
+  .member-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+  .member-name { font-size: 16px; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+  .member-phone { font-size: 13px; color: #3A5066; margin-top: 2px; letter-spacing: .02em; }
+  .member-switch {
+    flex: none; border: 1px solid rgb(11 32 54 / .12); background: #EEF2F5; color: #0B2036;
+    border-radius: var(--r-pill); min-height: 44px; padding: 0 12px; font-size: 12.5px; font-weight: 700;
+  }
+  .member-switch:active { transform: scale(.97); background: #E3EAF0; }
+
+  .stamp-card {
+    background: #FFFFFF; color: #0B2036; border: 1px solid rgb(11 32 54 / .08);
+    box-shadow: 0 4px 16px rgb(4 12 24 / .24); border-radius: var(--r-card);
+    padding: 14px 14px 16px; margin-top: 10px;
+  }
+  .stamp-card.complete {
+    border: 1.5px solid #E4BC6A;
+    box-shadow: 0 6px 22px rgb(4 12 24 / .30), 0 0 0 3px rgb(248 230 193 / .25);
+  }
+  .stamp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .stamp-counter { font-size: 14px; font-weight: 800; color: #0B2036; }
+  .stamp-goal { font-size: 11.5px; font-weight: 650; color: #8A6A34; background: #F8E6C1; border-radius: var(--r-pill); padding: 4px 10px; white-space: nowrap; }
+  .stamp-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 12px; }
+  .stamp-slot {
+    aspect-ratio: 1 / 1; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    border: 2px dashed rgb(11 32 54 / .22); background: #F5F8FA; color: #3A5066;
+    font-size: 17px; font-weight: 800;
+  }
+  .stamp-slot .glyph { width: 24px; height: 24px; }
+  .stamp-slot.filled {
+    border: 2px solid #0B2036; background: linear-gradient(140deg, #F8E6C1 0%, #E4BC6A 100%);
+    color: #0B2036; box-shadow: 0 3px 10px rgb(4 12 24 / .18);
+  }
+  .stamp-msg {
+    margin: 0 0 12px; border-radius: var(--r-part); padding: 10px 12px; font-size: 14px; font-weight: 700;
+    line-height: 1.65; background: #EEF2F5; color: #243C54; display: flex; align-items: center; gap: 8px;
+  }
+  .stamp-msg .glyph { flex: none; width: 19px; height: 19px; }
+  .stamp-msg.has { background: #EAF4F8; color: #123C57; }
+  .stamp-msg.active { background: #E7F4EE; color: #145A4C; border: 1px solid #E4BC6A; font-weight: 800; }
+  .stamp-notice {
+    margin: 0 0 12px; border-radius: var(--r-part); padding: 10px 12px; font-size: 13px; line-height: 1.7;
+    background: #FDF6E7; color: #6E5220; border: 1px solid #E9D3A4;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  }
+  .stamp-dev-btn {
+    border: 1px dashed #B8934C; background: transparent; color: #6E5220; border-radius: var(--r-pill);
+    min-height: 36px; padding: 0 12px; font-size: 12px; font-weight: 650;
+  }
+
+  .preview-note {
+    margin: 16px 4px 0; font-size: 11.5px; line-height: 1.75; color: #A9C6C0; text-align: center;
+  }
+  .preview-foot { display: flex; flex-direction: column; align-items: center; gap: 3px; margin-top: 18px; }
+  .preview-reset {
+    border: none; background: transparent; color: #8AA5BA; font-size: 12px; font-weight: 600;
+    min-height: 40px; padding: 0 10px; text-decoration: underline; text-underline-offset: 3px;
+  }
+  .preview-reset:active { color: #FFFFFF; }
+  .preview-reset-tag { font-size: 10.5px; color: #7B93A8; }
+
+  .follow-hero {
+    display: flex; align-items: center; gap: 12px; border-radius: var(--r-card); padding: 14px 14px;
+    background: linear-gradient(140deg, #C13584 0%, #8A3CC4 52%, #4F5BD5 100%); color: #FFFFFF;
+    box-shadow: 0 6px 20px rgb(4 12 24 / .34);
+  }
+  .follow-hero-ico {
+    width: 46px; height: 46px; border-radius: 14px; background: rgb(255 255 255 / .16);
+    display: flex; align-items: center; justify-content: center; flex: none;
+  }
+  .follow-hero-ico svg { width: 28px; height: 28px; display: block; }
+  .follow-hero-text { flex: 1 1 auto; min-width: 0; }
+  .follow-h2 { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.35; }
+  .follow-lead { margin: 3px 0 0; font-size: 12.5px; line-height: 1.65; color: #F3EEFF; }
+  .follow-step {
+    display: flex; gap: 10px; margin-top: 14px; background: #FFFFFF; color: #0B2036;
+    border: 1px solid rgb(11 32 54 / .08); box-shadow: 0 4px 16px rgb(4 12 24 / .24);
+    border-radius: var(--r-card); padding: 14px 14px 14px 12px;
+  }
+  .step-num {
+    flex: none; width: 26px; height: 26px; border-radius: 50%; background: #0B2036; color: #F8E6C1;
+    display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800;
+  }
+  .step-body { flex: 1 1 auto; min-width: 0; }
+  .step-title { font-size: 14px; font-weight: 750; line-height: 1.6; margin-bottom: 8px; }
+  .step-fields { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .follow-ig-btn {
+    display: flex; align-items: center; gap: 10px; width: 100%; min-height: 62px; padding: 9px 12px;
+    border-radius: var(--r-part); text-decoration: none; color: #FFFFFF;
+    background: linear-gradient(135deg, #C13584 0%, #8A3CC4 55%, #4F5BD5 100%);
+    box-shadow: 0 4px 14px rgb(4 12 24 / .22); transition: transform .12s ease-out;
+  }
+  .follow-ig-btn:active { transform: scale(.985); }
+  .follow-ig-ico { width: 32px; height: 32px; flex: none; display: flex; align-items: center; justify-content: center; }
+  .follow-ig-ico svg { width: 30px; height: 30px; display: block; }
+  .follow-ig-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .follow-ig-main { font-size: 14.5px; font-weight: 800; line-height: 1.5; }
+  .follow-ig-handle { font-size: 12px; color: #F3EEFF; text-align: right; direction: ltr; }
+  .follow-ig-go { width: 20px; height: 20px; flex: none; }
+  .follow-result {
+    margin-top: 12px; border-radius: var(--r-card); padding: 13px 14px; display: flex; align-items: flex-start; gap: 10px;
+    border: 1px solid rgb(11 32 54 / .08); box-shadow: 0 4px 16px rgb(4 12 24 / .24);
+  }
+  .follow-result .fr-ico { flex: none; width: 24px; height: 24px; margin-top: 2px; }
+  .follow-result .fr-ico svg { width: 24px; height: 24px; display: block; }
+  .follow-result.ok { background: #E7F4EE; color: #145A4C; border-color: #9CCDBB; }
+  .follow-result.refuse { background: #FDECEC; color: #8F1F1F; border-color: #E3B2B2; }
+  .fr-body { flex: 1 1 auto; min-width: 0; }
+  .fr-title { font-size: 14.5px; font-weight: 800; line-height: 1.65; }
+  .fr-sub { font-size: 12px; font-weight: 550; line-height: 1.7; margin-top: 3px; opacity: .92; }
 </style>
 </head>
 <body>
@@ -768,6 +1026,10 @@
   <symbol id="glyph-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5.5"></path><circle cx="12" cy="7.6" r=".6" fill="currentColor"></circle></symbol>
   <symbol id="glyph-spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.9 6.1 6.1 1.9-6.1 1.9L12 18.5l-1.9-6.1L4 10.5l6.1-1.9z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" opacity=".7"></path></symbol>
   <symbol id="glyph-restart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8 8.2 8.2 0 00-5.7 2.3L4 8.5"></path><path d="M4 4v4.5h4.5"></path></symbol>
+  <symbol id="glyph-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></symbol>
+  <symbol id="brand-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"></path></symbol>
+  <symbol id="brand-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></symbol>
+  <symbol id="brand-telegram" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></symbol>
 </svg>
 
 <div class="brand-banner">
@@ -780,7 +1042,7 @@
   </div>
 </div>
 
-<nav class="top-tabs" aria-label="بخش‌های گالری عطر آبان">
+<nav class="top-tabs" id="topTabs" aria-label="بخش‌های گالری عطر آبان">
   <div class="tabs-track" role="tablist">
     <button class="top-tab" id="tabHome" type="button" role="tab" aria-selected="true" aria-controls="homeView">خانه</button>
     <button class="top-tab" id="tabCatalog" type="button" role="tab" aria-selected="false" aria-controls="catalogView">کاتالوگ</button>
@@ -791,6 +1053,19 @@
 <!-- خانه — Home screen with 3 horizontal scroll carousels -->
 <section class="home-view" id="homeView" aria-label="خانه">
   <div class="home-inner">
+    <div class="hero-actions" id="homeHeroActions" aria-label="باشگاه و تخفیف اینستا">
+      <button class="hero-action hero-action-loyalty" id="homeLoyaltyBtn" type="button">
+        <span class="hero-action-ico" aria-hidden="true"><svg class="glyph" fill="currentColor" viewBox="0 0 24 24"><use href="#glyph-spark"></use></svg></span>
+        <span class="hero-action-title">باشگاه مشتریان</span>
+        <span class="hero-action-sub">۴ خرید ← خرید پنجم ۲۰٪ تخفیف</span>
+      </button>
+      <button class="hero-action hero-action-follow" id="homeFollowBtn" type="button">
+        <span class="hero-action-ico" aria-hidden="true"><svg class="glyph" fill="currentColor" viewBox="0 0 24 24"><use href="#brand-instagram"></use></svg></span>
+        <span class="hero-action-title">تخفیف فالو اینستا</span>
+        <span class="hero-action-sub">پیج ما را فالو کن و یک‌بار تخفیف بگیر</span>
+      </button>
+    </div>
+
     <section class="home-block" aria-label="تخفیف‌های داغ این هفته">
       <div class="carousel-head">
         <h3 class="carousel-title">🔥 تخفیف‌های داغ این هفته</h3>
@@ -828,6 +1103,42 @@
       </button>
       <button class="home-action-btn" id="homeAllBtn" type="button">مشاهده همه ۹۴ عطر</button>
     </div>
+
+    <section class="contact-block" id="contactSection" aria-label="ارتباط با ما">
+      <h3 class="contact-title">ارتباط با ما</h3>
+      <a class="contact-ig" id="contactInstagram" href="https://www.instagram.com/aban_perrfume" target="_blank" rel="noopener">
+        <span class="contact-ig-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="url(#igGrad)" aria-hidden="true">
+            <defs>
+              <linearGradient id="igGrad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#FEDA75"/>
+                <stop offset=".3" stop-color="#FA7E1E"/>
+                <stop offset=".55" stop-color="#D62976"/>
+                <stop offset=".8" stop-color="#962FBF"/>
+                <stop offset="1" stop-color="#4F5BD5"/>
+              </linearGradient>
+            </defs>
+            <use href="#brand-instagram"></use>
+          </svg>
+        </span>
+        <span class="contact-ig-text">
+          <span class="contact-ig-label">صفحه اینستاگرام ما</span>
+          <span class="contact-ig-handle" dir="ltr">@aban_perrfume</span>
+        </span>
+        <svg class="glyph contact-go" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
+      </a>
+      <div class="contact-row2">
+        <a class="contact-channel wa" id="contactWhatsapp" href="https://wa.me/989145591301" target="_blank" rel="noopener" aria-label="واتساپ">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#brand-whatsapp"></use></svg>
+          <span>واتساپ</span>
+        </a>
+        <a class="contact-channel tg" id="contactTelegram" href="https://t.me/+989145591301" target="_blank" rel="noopener" aria-label="تلگرام">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#brand-telegram"></use></svg>
+          <span>تلگرام</span>
+        </a>
+        <a class="contact-phone" id="contactPhone" href="tel:+989145591301" dir="ltr">09145591301</a>
+      </div>
+    </section>
   </div>
 </section>
 
@@ -895,6 +1206,138 @@
   </div>
 </section>
 
+<!-- باشگاه مشتریان — loyalty club UI preview -->
+<section class="sub-view" id="loyaltyView" hidden aria-label="باشگاه مشتریان">
+  <div class="sub-inner">
+    <div class="sub-bar">
+      <button class="back-btn" id="loyaltyBack" type="button">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+        خانه
+      </button>
+      <span class="sub-bar-title">باشگاه مشتریان</span>
+    </div>
+
+    <div id="loyaltyIntro">
+      <div class="loyalty-hero">
+        <span class="loyalty-hero-badge" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24"><use href="#glyph-spark"></use></svg></span>
+        <div class="loyalty-hero-text">
+          <h2 class="loyalty-h2">باشگاه مشتریان آبان</h2>
+          <p class="loyalty-lead">۴ خرید ثبت کن، خرید پنجم <strong>۲۰٪ تخفیف</strong> بگیر.</p>
+        </div>
+      </div>
+      <div class="form-card" id="loyaltyForm">
+        <label class="field" for="loyaltyPhone">
+          <span class="field-label">شماره موبایل <span class="field-opt">اختیاری</span></span>
+          <input class="field-input" id="loyaltyPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" dir="ltr">
+          <span class="field-hint">برای قفل تخفیف یک‌بارمصرف بهتر است وارد شود</span>
+        </label>
+        <label class="field" for="loyaltyName">
+          <span class="field-label">نام و نام خانوادگی <span class="field-req">اجباری</span></span>
+          <input class="field-input" id="loyaltyName" type="text" autocomplete="name" placeholder="مثلاً امیر اسدزاده">
+          <span class="field-hint">تا فروشگاه شما را بشناسد — بدون شماره موبایل هم کار می‌کند</span>
+        </label>
+        <p class="form-error" id="loyaltyError" role="alert" hidden></p>
+        <button class="btn-primary big-btn" id="loyaltySave" type="button">شروع / ذخیره پروفایل</button>
+      </div>
+    </div>
+
+    <div id="loyaltyMember" hidden>
+      <div class="member-card">
+        <span class="member-avatar" id="memberAvatar" aria-hidden="true"></span>
+        <span class="member-info">
+          <span class="member-name" id="memberName"></span>
+          <span class="member-phone" id="memberPhone" dir="ltr" hidden></span>
+        </span>
+        <button class="member-switch" id="memberSwitch" type="button">عوض کردن حساب</button>
+      </div>
+      <div class="stamp-card" id="stampCard">
+        <div class="stamp-head">
+          <span class="stamp-counter" id="stampCounter"></span>
+          <span class="stamp-goal">خرید پنجم: ۲۰٪ تخفیف</span>
+        </div>
+        <div class="stamp-row" id="stampRow"></div>
+        <div class="stamp-msg" id="stampMsg" role="status"></div>
+        <div class="stamp-notice" id="stampNotice" hidden></div>
+        <button class="big-action" id="stampBtn" type="button">ثبت خرید</button>
+      </div>
+    </div>
+
+    <p class="preview-note">نسخه پیش‌نمایش ظاهری روی مینی‌اپ — پس از تأیید، به پنل مدیریت و گوگل‌شیت شما وصل می‌شود.</p>
+    <div class="preview-foot">
+      <button class="preview-reset" id="loyaltyReset" type="button">تنظیم مجدد پیش‌نمایش</button>
+      <span class="preview-reset-tag">فقط برای تست ظاهر</span>
+    </div>
+  </div>
+</section>
+
+<!-- تخفیف فالو اینستا — one-time follow discount UI preview -->
+<section class="sub-view" id="followView" hidden aria-label="تخفیف فالو اینستا">
+  <div class="sub-inner">
+    <div class="sub-bar">
+      <button class="back-btn" id="followBack" type="button">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+        خانه
+      </button>
+      <span class="sub-bar-title">تخفیف فالو اینستا</span>
+    </div>
+
+    <div class="follow-hero">
+      <span class="follow-hero-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#brand-instagram"></use></svg>
+      </span>
+      <div class="follow-hero-text">
+        <h2 class="follow-h2">تخفیف فالو اینستا</h2>
+        <p class="follow-lead">فقط یک‌بار برای هر نفر — پیج ما را فالو کن و تخفیفت را بگیر.</p>
+      </div>
+    </div>
+
+    <div class="follow-step">
+      <span class="step-num" aria-hidden="true">۱</span>
+      <div class="step-body">
+        <div class="step-title">پیج اینستاگرام ما را فالو کن</div>
+        <a class="follow-ig-btn" id="followIgLink" href="https://www.instagram.com/aban_perrfume" target="_blank" rel="noopener">
+          <span class="follow-ig-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#brand-instagram"></use></svg>
+          </span>
+          <span class="follow-ig-text">
+            <span class="follow-ig-main">فالو کردن صفحه اینستاگرام ما</span>
+            <span class="follow-ig-handle" dir="ltr">@aban_perrfume</span>
+          </span>
+          <svg class="glyph follow-ig-go" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="follow-step">
+      <span class="step-num" aria-hidden="true">۲</span>
+      <div class="step-body">
+        <div class="step-title">مشخصاتت را وارد کن تا تخفیف ثبت شود</div>
+        <div class="step-fields">
+          <label class="field" for="followPhone">
+            <span class="field-label">شماره موبایل <span class="field-opt">اختیاری</span></span>
+            <input class="field-input" id="followPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" dir="ltr">
+            <span class="field-hint">برای جلوگیری از دریافت دوباره لازم است</span>
+          </label>
+          <label class="field" for="followName">
+            <span class="field-label">نام و نام خانوادگی <span class="field-req">اجباری</span></span>
+            <input class="field-input" id="followName" type="text" autocomplete="name" placeholder="مثلاً امیر اسدزاده">
+          </label>
+          <label class="field" for="followInsta">
+            <span class="field-label">یوزرنیم اینستاگرام <span class="field-opt">اختیاری</span></span>
+            <input class="field-input" id="followInsta" type="text" dir="ltr" autocapitalize="off" autocomplete="off" placeholder="aban_perrfume">
+          </label>
+          <p class="form-error" id="followError" role="alert" hidden></p>
+          <button class="btn-primary big-btn" id="followSubmit" type="button">ثبت و دریافت تخفیف</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="follow-result" id="followResult" role="status" hidden></div>
+
+    <p class="preview-note">پیش‌نمایش ظاهری — پس از تأیید به شیت اصلی وصل می‌شود</p>
+  </div>
+</section>
+
 <!-- Full-screen profile -->
 <section class="profile" id="profile" aria-hidden="true" aria-label="پروفایل عطر">
   <div class="profile-inner" id="profileInner"></div>
@@ -940,6 +1383,7 @@
     womenBest: [14, 18, 38, 45, 37, 84, 42, 61, 5]
   };
   window.HOME_CONFIG = HOME_CONFIG;
+  var BAKED_DISCOUNTS = HOME_CONFIG.discounts.slice();
 
   var PERFUME_BY_ID = {};
   PERFUMES.forEach(function (p) { PERFUME_BY_ID[p.id] = p; });
@@ -1401,6 +1845,7 @@
       card.appendChild(make("div", "cc-price-new", priceText(d.newPrice) + " تومان / گرم"));
     }
     if (d.note) card.appendChild(make("div", "cc-note", d.note));
+    if (!stockOf(p.id)) card.appendChild(make("span", "cc-out", "ناموجود"));
     card.addEventListener("click", function () { openProfile(p.id); });
     return card;
   }
@@ -1833,7 +2278,11 @@
 
   function showTab(tab) {
     activeTab = (tab === "catalog" || tab === "quiz" || tab === "home") ? tab : "home";
+    currentSubView = null;
     var isHome = activeTab === "home", isCatalog = activeTab === "catalog", isQuiz = activeTab === "quiz";
+    if ($("topTabs")) $("topTabs").hidden = false;
+    if ($("loyaltyView")) $("loyaltyView").hidden = true;
+    if ($("followView")) $("followView").hidden = true;
     if ($("homeView")) $("homeView").hidden = !isHome;
     if ($("catalogView")) $("catalogView").hidden = !isCatalog;
     if ($("quizView")) $("quizView").hidden = !isQuiz;
@@ -1844,6 +2293,277 @@
     if (isQuiz) renderQuiz();
     if (isHome) renderHome();
     window.scrollTo({ top: 0 });
+  }
+
+  /* ================= زیرصفحه‌های خانه: باشگاه مشتریان + تخفیف فالو اینستا =================
+     UI preview only — everything is kept locally under aban_ui_preview_* keys in localStorage. */
+  var LOYALTY_KEY = "aban_ui_preview_loyalty";
+  var FOLLOW_KEY = "aban_ui_preview_follow";
+  var currentSubView = null;
+  var loyaltyNotice = null;
+  var followResultKind = null;
+
+  function safeStoreGet(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return null;
+      return JSON.parse(raw);
+    } catch (e) { return null; }
+  }
+  function safeStoreSet(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+  function safeStoreRemove(key) {
+    try { localStorage.removeItem(key); } catch (e) {}
+  }
+  function todayKey() {
+    var d = new Date();
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+  function normPhone(raw) {
+    var s = toEnDigits(String(raw == null ? "" : raw)).replace(/[^\d+]/g, "");
+    if (s.indexOf("+98") === 0) s = "0" + s.slice(3);
+    else if (s.indexOf("0098") === 0) s = "0" + s.slice(4);
+    else if (s.indexOf("98") === 0 && s.length === 12) s = "0" + s.slice(2);
+    if (s.length === 10 && s.charAt(0) === "9") s = "0" + s;
+    return s;
+  }
+  function validMobile(s) { return /^09\d{9}$/.test(s); }
+  function normInsta(raw) {
+    var s = toEnDigits(String(raw == null ? "" : raw)).trim();
+    s = s.replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/[?#].*$/, "").replace(/\/+$/, "");
+    s = s.replace(/^@+/, "").replace(/\s+/g, "").toLowerCase();
+    return s;
+  }
+  function firstCharOf(s) {
+    var t = String(s == null ? "" : s).trim();
+    return t ? t.charAt(0) : "؟";
+  }
+
+  function showSubView(name) {
+    var isLoyalty = name === "loyalty", isFollow = name === "follow";
+    currentSubView = isLoyalty ? "loyalty" : (isFollow ? "follow" : null);
+    if ($("homeView")) $("homeView").hidden = true;
+    if ($("catalogView")) $("catalogView").hidden = true;
+    if ($("quizView")) $("quizView").hidden = true;
+    if ($("topTabs")) $("topTabs").hidden = true;
+    if ($("loyaltyView")) $("loyaltyView").hidden = !isLoyalty;
+    if ($("followView")) $("followView").hidden = !isFollow;
+    if ($("tabHome")) $("tabHome").setAttribute("aria-selected", "false");
+    if ($("tabCatalog")) $("tabCatalog").setAttribute("aria-selected", "false");
+    if ($("tabQuiz")) $("tabQuiz").setAttribute("aria-selected", "false");
+    if (isLoyalty) { loyaltyNotice = null; renderLoyalty(); }
+    if (isFollow) { followResultKind = null; renderFollow(); }
+    window.scrollTo({ top: 0 });
+  }
+
+  /* ---------------- باشگاه مشتریان ---------------- */
+  function loyaltyProfile() {
+    var p = safeStoreGet(LOYALTY_KEY);
+    if (!p || typeof p !== "object" || !p.name) return null;
+    return {
+      name: String(p.name),
+      phone: String(p.phone || ""),
+      stamps: Math.max(0, Math.min(4, Number(p.stamps) || 0)),
+      lastStampDay: p.lastStampDay || null
+    };
+  }
+  function saveLoyalty(prof) { safeStoreSet(LOYALTY_KEY, prof); }
+
+  function renderLoyalty() {
+    var prof = loyaltyProfile();
+    var intro = $("loyaltyIntro"), member = $("loyaltyMember");
+    var err = $("loyaltyError");
+    if (!prof) {
+      if (intro) intro.hidden = false;
+      if (member) member.hidden = true;
+      loyaltyNotice = null;
+      if (err) { err.hidden = true; err.textContent = ""; }
+      return;
+    }
+    if (intro) intro.hidden = true;
+    if (member) member.hidden = false;
+    if ($("memberName")) $("memberName").textContent = prof.name;
+    if ($("memberAvatar")) $("memberAvatar").textContent = firstCharOf(prof.name);
+    var phoneEl = $("memberPhone");
+    if (phoneEl) {
+      if (prof.phone) { phoneEl.textContent = toFaDigits(prof.phone); phoneEl.hidden = false; }
+      else { phoneEl.textContent = ""; phoneEl.hidden = true; }
+    }
+    var n = prof.stamps;
+    if ($("stampCounter")) $("stampCounter").textContent = toFaDigits(n) + " از ۴ مهر ثبت شده";
+    if ($("stampCard")) $("stampCard").classList.toggle("complete", n === 4);
+    var row = $("stampRow");
+    if (row) {
+      row.innerHTML = "";
+      for (var i = 1; i <= 4; i++) {
+        var slot = make("span", "stamp-slot" + (i <= n ? " filled" : ""));
+        slot.setAttribute("aria-label", "مهر " + toFaDigits(i) + (i <= n ? " ثبت شده" : " خالی"));
+        if (i <= n) slot.appendChild(glyph("check"));
+        else slot.appendChild(make("span", "stamp-num", toFaDigits(i)));
+        row.appendChild(slot);
+      }
+    }
+    var msg = $("stampMsg");
+    if (msg) {
+      msg.innerHTML = "";
+      msg.className = "stamp-msg" + (n === 4 ? " active" : (n > 0 ? " has" : ""));
+      if (n === 4) {
+        msg.appendChild(glyph("spark"));
+        msg.appendChild(document.createTextNode("تبریک! تخفیفت فعال شد — خرید پنجم ۲۰٪ تخفیف"));
+      } else if (n > 0) {
+        msg.appendChild(glyph("check-circle"));
+        msg.appendChild(document.createTextNode("خریدت ثبت شد — " + toFaDigits(4 - n) + " خرید دیگه تا ۲۰٪ تخفیف"));
+      } else {
+        msg.appendChild(document.createTextNode("هنوز خریدی ثبت نشده — ۴ خرید تا ۲۰٪ تخفیف"));
+      }
+    }
+    var btn = $("stampBtn");
+    if (btn) {
+      btn.className = "big-action" + (n === 4 ? " redeem" : "");
+      btn.textContent = n === 4 ? "استفاده از تخفیف و شروع دوره جدید" : "ثبت خرید";
+    }
+    var notice = $("stampNotice");
+    if (notice) {
+      notice.innerHTML = "";
+      if (loyaltyNotice) {
+        notice.hidden = false;
+        notice.appendChild(make("span", "stamp-notice-text", loyaltyNotice));
+        var dev = make("button", "stamp-dev-btn", "ثبت مهر بعدی (تست ظاهر)");
+        dev.type = "button";
+        dev.addEventListener("click", function () { devAddStamp(); });
+        notice.appendChild(dev);
+      } else {
+        notice.hidden = true;
+      }
+    }
+  }
+
+  function saveLoyaltyProfile() {
+    var nameRaw = $("loyaltyName") ? $("loyaltyName").value : "";
+    var phoneRaw = $("loyaltyPhone") ? $("loyaltyPhone").value : "";
+    var err = $("loyaltyError");
+    function fail(text) { if (err) { err.textContent = text; err.hidden = false; } }
+    var name = String(nameRaw == null ? "" : nameRaw).trim();
+    if (!norm(name)) { fail("لطفاً نام و نام خانوادگی را وارد کن."); return; }
+    var phone = normPhone(phoneRaw);
+    var phoneTrim = String(phoneRaw == null ? "" : phoneRaw).trim();
+    if (phoneTrim && !validMobile(phone)) { fail("شماره موبایل معتبر نیست — مثل ۰۹۱۲۳۴۵۶۷۸۹."); return; }
+    if (err) { err.hidden = true; err.textContent = ""; }
+    saveLoyalty({ name: name, phone: phoneTrim ? phone : "", stamps: 0, lastStampDay: null });
+    loyaltyNotice = null;
+    if ($("loyaltyName")) $("loyaltyName").value = "";
+    if ($("loyaltyPhone")) $("loyaltyPhone").value = "";
+    renderLoyalty();
+  }
+
+  function stampPurchase() {
+    var prof = loyaltyProfile();
+    if (!prof || prof.stamps >= 4) return;
+    var today = todayKey();
+    if (prof.lastStampDay === today) {
+      loyaltyNotice = "امروز خریدت ثبت شده — هر روز فقط یک مهر ثبت می‌شه.";
+      renderLoyalty();
+      return;
+    }
+    prof.stamps += 1;
+    prof.lastStampDay = today;
+    saveLoyalty(prof);
+    loyaltyNotice = null;
+    renderLoyalty();
+  }
+  function devAddStamp() {
+    var prof = loyaltyProfile();
+    if (!prof || prof.stamps >= 4) return;
+    prof.stamps += 1;
+    prof.lastStampDay = todayKey();
+    saveLoyalty(prof);
+    loyaltyNotice = null;
+    renderLoyalty();
+  }
+  function redeemLoyalty() {
+    var prof = loyaltyProfile();
+    if (!prof || prof.stamps < 4) return;
+    prof.stamps = 0;
+    prof.lastStampDay = null;
+    saveLoyalty(prof);
+    loyaltyNotice = null;
+    renderLoyalty();
+  }
+  function loyaltyResetPreview() {
+    safeStoreRemove(LOYALTY_KEY);
+    loyaltyNotice = null;
+    if ($("loyaltyName")) $("loyaltyName").value = "";
+    if ($("loyaltyPhone")) $("loyaltyPhone").value = "";
+    renderLoyalty();
+  }
+
+  /* ---------------- تخفیف فالو اینستا ---------------- */
+  function followList() {
+    var list = safeStoreGet(FOLLOW_KEY);
+    return Array.isArray(list) ? list : [];
+  }
+  function renderFollowResult() {
+    var box = $("followResult");
+    if (!box) return;
+    box.innerHTML = "";
+    if (!followResultKind) { box.hidden = true; box.className = "follow-result"; return; }
+    var ok = followResultKind === "ok";
+    box.hidden = false;
+    box.className = "follow-result " + (ok ? "ok" : "refuse");
+    var ico = make("span", "fr-ico");
+    ico.appendChild(glyph(ok ? "check-circle" : "info"));
+    box.appendChild(ico);
+    var body = make("div", "fr-body");
+    if (ok) {
+      body.appendChild(make("div", "fr-title", "درخواست تخفیف فالو ثبت شد — پس از تأیید در مغازه اعمال می‌شود"));
+      body.appendChild(make("div", "fr-sub", "درصد تخفیف (۱۵٪ تا ۲۰٪) را از پنل مدیریت تعیین می‌کنی."));
+    } else {
+      body.appendChild(make("div", "fr-title", "شما قبلاً فالو کردید و شامل این تخفیف نیستید"));
+      body.appendChild(make("div", "fr-sub", "آنفالو و فالو دوباره این وضعیت را تغییر نمی‌دهد."));
+    }
+    box.appendChild(body);
+  }
+  function renderFollow() {
+    renderFollowResult();
+    var err = $("followError");
+    if (err) { err.hidden = true; err.textContent = ""; }
+  }
+  function submitFollow() {
+    var nameRaw = $("followName") ? $("followName").value : "";
+    var phoneRaw = $("followPhone") ? $("followPhone").value : "";
+    var instaRaw = $("followInsta") ? $("followInsta").value : "";
+    var err = $("followError");
+    function fail(text) {
+      if (err) { err.textContent = text; err.hidden = false; }
+      followResultKind = null;
+      renderFollowResult();
+    }
+    var name = String(nameRaw == null ? "" : nameRaw).trim();
+    var nameKey = norm(name);
+    if (!nameKey) { fail("لطفاً نام و نام خانوادگی را وارد کن."); return; }
+    var phone = normPhone(phoneRaw);
+    var phoneTrim = String(phoneRaw == null ? "" : phoneRaw).trim();
+    if (phoneTrim && !validMobile(phone)) { fail("شماره موبایل معتبر نیست — مثل ۰۹۱۲۳۴۵۶۷۸۹."); return; }
+    var insta = normInsta(instaRaw);
+    var list = followList();
+    var dup = false;
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i] || {};
+      if (phoneTrim && e.phone && e.phone === phone) dup = true;
+      if (insta && e.insta && e.insta === insta) dup = true;
+      if (nameKey && e.nameKey && e.nameKey === nameKey) dup = true;
+    }
+    if (err) { err.hidden = true; err.textContent = ""; }
+    if (dup) { followResultKind = "refuse"; renderFollowResult(); return; }
+    list.push({ name: name, nameKey: nameKey, phone: phoneTrim ? phone : "", insta: insta, at: String(new Date().getTime()) });
+    safeStoreSet(FOLLOW_KEY, list);
+    followResultKind = "ok";
+    renderFollowResult();
+    if ($("followName")) $("followName").value = "";
+    if ($("followPhone")) $("followPhone").value = "";
+    if ($("followInsta")) $("followInsta").value = "";
   }
 
   function quizPhoto(key, cross) {
@@ -2254,21 +2974,166 @@
     wrap.appendChild(actions);
   }
 
+  /* ---------------- Live catalog (Apps Script Admin Panel → publicCatalog JSONP) ----------------
+     Read-only public endpoint: only id, price, discountPercent, inStock, updatedAt.
+     The page paints instantly from baked data (+ last cached snapshot), then refreshes
+     quietly in the background; any error, timeout or offline state silently keeps the
+     baked/cached values (offline-first, zero blank screen). */
+  var LIVE_PANEL_URL = "https://script.google.com/macros/s/AKfycbzUcHSwDmp34n3SSnS5F12RlLIorgeHI0KUTiqAwgNGclZYPHgEhnRr6KDd_wCBUYcvdQ/exec";
+  var LIVE_CACHE_KEY = "aban_live_catalog_v1";
+  var LIVE_TIMEOUT_MS = 8000;
+  var liveScriptEl = null;
+  var liveTimer = null;
+
+  function liveNumber(v) {
+    var s = toEnDigits(String(v == null ? "" : v)).replace(/[^\d.\-]/g, "");
+    if (s === "" || s === "-" || s === ".") return NaN;
+    return Number(s);
+  }
+
+  function liveDiscountPercent(v) {
+    var d = liveNumber(v);
+    if (!isFinite(d) || d <= 0) return 0;
+    if (d > 99) d = 99;
+    return d;
+  }
+
+  /* Applies a publicCatalog payload (live JSONP response or cached snapshot) to the
+     in-memory catalog: price, discountPercent and inStock. Returns true when applied,
+     false for malformed payloads (which are ignored without touching anything). */
+  function applyLiveCatalog(payload, opts) {
+    opts = opts || {};
+    if (!payload || typeof payload !== "object" || payload.ok !== true || !Array.isArray(payload.products)) return false;
+    var products = payload.products;
+    var valid = 0;
+    for (var i = 0; i < products.length; i++) {
+      var row = products[i];
+      if (!row || typeof row !== "object") continue;
+      var id = liveNumber(row.id);
+      var p = PERFUME_BY_ID[id];
+      if (!p) continue;
+      var price = liveNumber(row.price);
+      if (!isFinite(price) || price <= 0) continue;
+      p.price = Math.round(price);
+      p.stock = !(row.inStock === false || row.inStock === "false" || row.inStock === "out" || row.inStock === 0 || row.inStock === "0");
+      p._livePercent = liveDiscountPercent(row.discountPercent);
+      valid++;
+    }
+    if (!valid) return false;
+
+    /* Rebuild the weekly-discount carousel from every perfume with discountPercent > 0.
+       Perfumes absent from a partial payload keep their baked discount percent. */
+    var bakedById = {};
+    BAKED_DISCOUNTS.forEach(function (bd) { if (bd && typeof bd === "object") bakedById[bd.id] = bd; });
+    var discounts = [];
+    PERFUMES.forEach(function (p) {
+      if (p.price == null || p.price === "") return;
+      var dp = (p._livePercent != null) ? p._livePercent : (bakedById[p.id] ? (Number(bakedById[p.id].percent) || 0) : 0);
+      if (dp > 0) {
+        discounts.push({ id: p.id, percent: dp, oldPrice: p.price, newPrice: Math.round(p.price * (100 - dp) / 100) });
+      }
+    });
+    HOME_CONFIG.discounts = discounts;
+
+    if (opts.save !== false) safeStoreSet(LIVE_CACHE_KEY, { ok: true, generatedAt: payload.generatedAt || null, products: products });
+    if (opts.render !== false) rerenderAfterLiveUpdate();
+    return true;
+  }
+
+  /* Re-render the active view in place without losing tab, search/filter state or scroll. */
+  function rerenderAfterLiveUpdate() {
+    renderAll();
+    if (currentId != null && profileEl && profileEl.classList && profileEl.classList.contains("open")) {
+      var p = PERFUME_BY_ID[currentId];
+      if (p) {
+        var keepScroll = profileEl.scrollTop || 0;
+        renderProfile(p);
+        profileEl.scrollTop = keepScroll;
+      }
+    }
+    if (activeTab === "quiz") {
+      try { renderQuiz(); } catch (e) {}
+    }
+  }
+
+  /* Silently asks the panel for current public catalog data via a JSONP <script> tag.
+     Guarded so offline/test harnesses (no document.head) never start it. */
+  function startLiveCatalog() {
+    try {
+      if (typeof document === "undefined" || !document.head || typeof window === "undefined") return false;
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return false;
+      var done = false;
+      function cleanup() {
+        if (liveTimer) { try { clearTimeout(liveTimer); } catch (e) {} liveTimer = null; }
+        if (liveScriptEl && liveScriptEl.parentNode) {
+          try { liveScriptEl.parentNode.removeChild(liveScriptEl); } catch (e) {}
+        }
+        liveScriptEl = null;
+      }
+      window.__abanPanelCb = function (payload) {
+        if (done) return;
+        done = true;
+        cleanup();
+        try { if (payload && payload.ok === true) applyLiveCatalog(payload); } catch (e) {}
+      };
+      liveTimer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        cleanup(); /* silent fallback to baked/cached data */
+      }, LIVE_TIMEOUT_MS);
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = LIVE_PANEL_URL + "?action=publicCatalog&callback=__abanPanelCb";
+      s.onerror = function () { if (done) return; done = true; cleanup(); };
+      liveScriptEl = s;
+      document.head.appendChild(s);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* Small hook for tests / diagnostics */
+  window.__abanLiveCatalog = { apply: applyLiveCatalog, refresh: startLiveCatalog, cacheKey: LIVE_CACHE_KEY };
+
   /* ---------------- init ---------------- */
+  /* Use the last live panel snapshot (if any) for the very first paint. */
+  try {
+    var cachedLive = safeStoreGet(LIVE_CACHE_KEY);
+    if (cachedLive) applyLiveCatalog(cachedLive, { save: false, render: false });
+  } catch (e) {}
   renderAll();
   $("tabHome").addEventListener("click", function () { showTab("home"); });
   $("tabCatalog").addEventListener("click", function () { showTab("catalog"); });
   $("tabQuiz").addEventListener("click", function () { showTab("quiz"); });
   $("homeQuizCard").addEventListener("click", function () { showTab("quiz"); });
   $("homeAllBtn").addEventListener("click", function () { showTab("catalog"); });
+  $("homeLoyaltyBtn").addEventListener("click", function () { showSubView("loyalty"); });
+  $("homeFollowBtn").addEventListener("click", function () { showSubView("follow"); });
+  $("loyaltyBack").addEventListener("click", function () { showTab("home"); });
+  $("followBack").addEventListener("click", function () { showTab("home"); });
+  $("loyaltySave").addEventListener("click", saveLoyaltyProfile);
+  $("loyaltyReset").addEventListener("click", loyaltyResetPreview);
+  $("memberSwitch").addEventListener("click", loyaltyResetPreview);
+  $("stampBtn").addEventListener("click", function () {
+    var prof = loyaltyProfile();
+    if (prof && prof.stamps >= 4) redeemLoyalty();
+    else stampPurchase();
+  });
+  $("followSubmit").addEventListener("click", submitFollow);
+  ["loyaltyName", "loyaltyPhone"].forEach(function (id) {
+    if ($(id)) $(id).addEventListener("keydown", function (e) { if (e && e.key === "Enter") saveLoyaltyProfile(); });
+  });
+  ["followName", "followPhone", "followInsta"].forEach(function (id) {
+    if ($(id)) $(id).addEventListener("keydown", function (e) { if (e && e.key === "Enter") submitFollow(); });
+  });
   $("quizBack").addEventListener("click", function () {
     if (quiz.busy) return;
     if (quiz.step > 0) { quiz.step -= 1; quiz.showAll = false; renderQuiz(); window.scrollTo({ top: 0 }); }
   });
   var savedTab = tabStoreGet();
   showTab(savedTab === "catalog" || savedTab === "quiz" || savedTab === "home" ? savedTab : "home");
+  /* Background refresh from the live admin panel — never blocks or blanks the page. */
+  startLiveCatalog();
 })();
 </script>
-<script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
 </body>
 </html>

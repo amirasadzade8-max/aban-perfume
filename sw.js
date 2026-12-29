@@ -1,6 +1,7 @@
 /* گالری عطر آبان — offline-first service worker
-   v6: HTML navigations are network-first (fresh fixes when online), assets cache-first. */
-const CACHE = 'aban-perfume-v6';
+   v7: HTML navigations are network-first (fresh fixes when online), assets cache-first.
+   Cross-origin requests (e.g. the Apps Script publicCatalog JSONP) are never intercepted or cached. */
+const CACHE = 'aban-perfume-v7';
 const ASSETS = [
   './',
   './index.html',
@@ -35,6 +36,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  /* Cross-origin (Apps Script JSONP, etc.): let the browser handle it directly — never intercept/cache. */
+  if (new URL(req.url).origin !== self.location.origin) return;
 
   /* HTML: network-first, so customers scanning the QR always get the latest page
      when online; fall back to the cached page when offline. */
