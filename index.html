@@ -2271,12 +2271,67 @@
   }
 
   /* ================= زیرصفحه‌های خانه: باشگاه مشتریان + تخفیف فالو اینستا =================
-     Everything is kept locally under aban_ui_preview_* keys in localStorage. */
+     Phase 2 (v9): both features are wired to the live Apps Script JSONP endpoints
+     (publicCustomerStatus / publicRegisterPurchase / publicRedeemLoyaltyDiscount / publicFollowSubmit).
+     localStorage (aban_ui_preview_*) is kept as an offline-first cache: the page paints from it
+     immediately and silently falls back to it on any offline/timeout/error. */
   var LOYALTY_KEY = "aban_ui_preview_loyalty";
   var FOLLOW_KEY = "aban_ui_preview_follow";
   var currentSubView = null;
   var loyaltyNotice = null;
   var followResultKind = null;
+  var loyaltyBusy = false;
+  var followBusy = false;
+  var jsonpSeq = 0;
+  var JSONP_TIMEOUT_MS = 8000;
+
+  /* Minimal JSONP <script> loader for the read/write customer endpoints.
+     Calls onDone(err, payload). Never throws; returns false when DOM/offline guard hits. */
+  function panelJsonp(action, params, onDone) {
+    var finished = false;
+    var scriptEl = null;
+    var timer = null;
+    var cbName = "";
+    function finish(err, payload) {
+      if (finished) return;
+      finished = true;
+      if (timer) { try { clearTimeout(timer); } catch (e) {} timer = null; }
+      if (scriptEl && scriptEl.parentNode) { try { scriptEl.parentNode.removeChild(scriptEl); } catch (e2) {} }
+      if (cbName) { try { delete window[cbName]; } catch (e3) { window[cbName] = undefined; } }
+      if (typeof onDone === "function") onDone(err, payload || null);
+    }
+    if (typeof document === "undefined" || !document.head || typeof window === "undefined") {
+      finish(new Error("offline"), null);
+      return false;
+    }
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      finish(new Error("offline"), null);
+      return false;
+    }
+    jsonpSeq += 1;
+    cbName = "__abanJsonpCb" + jsonpSeq;
+    window[cbName] = function (payload) {
+      if (payload && typeof payload === "object") finish(null, payload);
+      else finish(new Error("bad_payload"), null);
+    };
+    try {
+      timer = setTimeout(function () { finish(new Error("timeout"), null); }, JSONP_TIMEOUT_MS);
+    } catch (e4) { timer = null; }
+    var parts = [];
+    for (var k in params) {
+      if (Object.prototype.hasOwnProperty.call(params, k) && params[k] !== "" && params[k] !== null && params[k] !== undefined) {
+        parts.push(encodeURIComponent(k) + "=" + encodeURIComponent(String(params[k])));
+      }
+    }
+    parts.push("callback=" + encodeURIComponent(cbName));
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = LIVE_PANEL_URL + "?action=" + encodeURIComponent(action) + "&" + parts.join("&");
+    s.onerror = function () { finish(new Error("network"), null); };
+    scriptEl = s;
+    try { document.head.appendChild(s); } catch (e5) { finish(new Error("dom"), null); return false; }
+    return true;
+  }
 
   function safeStoreGet(key) {
     try {
@@ -2328,7 +2383,7 @@
     if ($("tabHome")) $("tabHome").setAttribute("aria-selected", "false");
     if ($("tabCatalog")) $("tabCatalog").setAttribute("aria-selected", "false");
     if ($("tabQuiz")) $("tabQuiz").setAttribute("aria-selected", "false");
-    if (isLoyalty) { loyaltyNotice = null; renderLoyalty(); }
+    if (isLoyalty) { loyaltyNotice = null; renderLoyalty(); refreshLoyaltyFromServer(); }
     if (isFollow) { followResultKind = null; renderFollow(); }
     window.scrollTo({ top: 0 });
   }
@@ -2341,10 +2396,45 @@
       name: String(p.name),
       phone: String(p.phone || ""),
       stamps: Math.max(0, Math.min(4, Number(p.stamps) || 0)),
-      lastStampDay: p.lastStampDay || null
+      lastStampDay: p.lastStampDay || null,
+      serverId: p.serverId || null,
+      totalPurchases: Number(p.totalPurchases) || 0,
+      lastPurchase: p.lastPurchase ? String(p.lastPurchase) : "",
+      todayStamped: !!p.todayStamped,
+      syncedAt: p.syncedAt || ""
     };
   }
   function saveLoyalty(prof) { safeStoreSet(LOYALTY_KEY, prof); }
+
+  /* Applies a public customer payload (live or snapshot) onto the local cache. */
+  function applyServerCustomer(cust) {
+    if (!cust || typeof cust !== "object") return;
+    var prof = loyaltyProfile();
+    if (!prof) return;
+    if (cust.id !== undefined && cust.id !== null) prof.serverId = cust.id;
+    if (cust.name) prof.name = String(cust.name);
+    if (cust.phone && String(cust.phone).indexOf("*") < 0) prof.phone = String(cust.phone);
+    prof.stamps = Math.max(0, Math.min(4, Number(cust.stamps) || 0));
+    prof.totalPurchases = Number(cust.totalPurchases) || 0;
+    prof.lastPurchase = cust.lastPurchase ? String(cust.lastPurchase) : "";
+    prof.todayStamped = !!cust.todayStamped;
+    if (prof.todayStamped) prof.lastStampDay = todayKey();
+    else if (prof.lastStampDay === todayKey()) prof.lastStampDay = null;
+    prof.syncedAt = String(new Date().getTime());
+    saveLoyalty(prof);
+  }
+
+  function refreshLoyaltyFromServer() {
+    var prof = loyaltyProfile();
+    if (!prof || (!prof.phone && !prof.name)) return;
+    panelJsonp("publicCustomerStatus", { phone: prof.phone || "", name: prof.name }, function (err, payload) {
+      if (err || !payload || payload.ok !== true) return;
+      if (payload.found === true && payload.customer) {
+        applyServerCustomer(payload.customer);
+        if (currentSubView === "loyalty") renderLoyalty();
+      }
+    });
+  }
 
   function renderLoyalty() {
     var prof = loyaltyProfile();
@@ -2397,7 +2487,8 @@
     var btn = $("stampBtn");
     if (btn) {
       btn.className = "big-action" + (n === 4 ? " redeem" : "");
-      btn.textContent = n === 4 ? "استفاده از تخفیف و شروع دوره جدید" : "ثبت خرید";
+      btn.disabled = loyaltyBusy;
+      btn.textContent = loyaltyBusy ? "در حال ثبت…" : (n === 4 ? "استفاده از تخفیف و شروع دوره جدید" : "ثبت خرید");
     }
     var notice = $("stampNotice");
     if (notice) {
@@ -2422,36 +2513,89 @@
     var phoneTrim = String(phoneRaw == null ? "" : phoneRaw).trim();
     if (phoneTrim && !validMobile(phone)) { fail("شماره موبایل معتبر نیست — مثل ۰۹۱۲۳۴۵۶۷۸۹."); return; }
     if (err) { err.hidden = true; err.textContent = ""; }
-    saveLoyalty({ name: name, phone: phoneTrim ? phone : "", stamps: 0, lastStampDay: null });
+    var prev = loyaltyProfile();
+    var samePerson = prev && ((phoneTrim && prev.phone === phone) || (!phoneTrim && !prev.phone && norm(prev.name) === norm(name)));
+    if (samePerson) {
+      saveLoyalty(prev);
+    } else {
+      saveLoyalty({ name: name, phone: phoneTrim ? phone : "", stamps: 0, lastStampDay: null, todayStamped: false, totalPurchases: 0, lastPurchase: "" });
+    }
     loyaltyNotice = null;
     if ($("loyaltyName")) $("loyaltyName").value = "";
     if ($("loyaltyPhone")) $("loyaltyPhone").value = "";
     renderLoyalty();
+    refreshLoyaltyFromServer();
   }
 
   function stampPurchase() {
     var prof = loyaltyProfile();
-    if (!prof || prof.stamps >= 4) return;
+    if (!prof || prof.stamps >= 4 || loyaltyBusy) return;
     var today = todayKey();
-    if (prof.lastStampDay === today) {
+    if (prof.todayStamped === true || prof.lastStampDay === today) {
       loyaltyNotice = "امروز خریدت ثبت شده — هر روز فقط یک مهر ثبت می‌شه.";
       renderLoyalty();
       return;
     }
-    prof.stamps += 1;
-    prof.lastStampDay = today;
-    saveLoyalty(prof);
-    loyaltyNotice = null;
+    loyaltyBusy = true;
     renderLoyalty();
+    panelJsonp("publicRegisterPurchase", { phone: prof.phone || "", name: prof.name }, function (err, payload) {
+      loyaltyBusy = false;
+      if (!err && payload && payload.ok === true && payload.customer) {
+        applyServerCustomer(payload.customer);
+        loyaltyNotice = payload.alreadyToday ? "امروز خریدت ثبت شده — هر روز فقط یک مهر ثبت می‌شه." : null;
+        renderLoyalty();
+        return;
+      }
+      if (!err && payload && payload.ok === false) {
+        loyaltyNotice = null;
+        renderLoyalty();
+        return;
+      }
+      /* offline / timeout -> graceful fallback to the local cache (same rules as before) */
+      var p2 = loyaltyProfile();
+      if (!p2 || p2.stamps >= 4) { renderLoyalty(); return; }
+      if (p2.lastStampDay === today) {
+        loyaltyNotice = "امروز خریدت ثبت شده — هر روز فقط یک مهر ثبت می‌شه.";
+        renderLoyalty();
+        return;
+      }
+      p2.stamps += 1;
+      p2.lastStampDay = today;
+      saveLoyalty(p2);
+      loyaltyNotice = null;
+      renderLoyalty();
+    });
   }
   function redeemLoyalty() {
     var prof = loyaltyProfile();
-    if (!prof || prof.stamps < 4) return;
-    prof.stamps = 0;
-    prof.lastStampDay = null;
-    saveLoyalty(prof);
-    loyaltyNotice = null;
+    if (!prof || prof.stamps < 4 || loyaltyBusy) return;
+    loyaltyBusy = true;
     renderLoyalty();
+    panelJsonp("publicRedeemLoyaltyDiscount", { phone: prof.phone || "", name: prof.name }, function (err, payload) {
+      loyaltyBusy = false;
+      if (!err && payload && payload.ok === true && payload.redeemed && payload.customer) {
+        applyServerCustomer(payload.customer);
+        loyaltyNotice = null;
+        renderLoyalty();
+        return;
+      }
+      if (!err && payload && payload.ok === false) {
+        loyaltyNotice = null;
+        renderLoyalty();
+        if (payload.error === "not_ready") refreshLoyaltyFromServer();
+        return;
+      }
+      /* offline / timeout -> local fallback */
+      var p2 = loyaltyProfile();
+      if (p2 && p2.stamps >= 4) {
+        p2.stamps = 0;
+        p2.lastStampDay = null;
+        p2.todayStamped = false;
+        saveLoyalty(p2);
+      }
+      loyaltyNotice = null;
+      renderLoyalty();
+    });
   }
   function loyaltyClearProfile() {
     safeStoreRemove(LOYALTY_KEY);
@@ -2491,6 +2635,26 @@
     var err = $("followError");
     if (err) { err.hidden = true; err.textContent = ""; }
   }
+  function localFollowDuplicate(phone, insta, nameKey) {
+    var list = followList();
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i] || {};
+      if (phone && e.phone && e.phone === phone) return true;
+      if (insta && e.insta && e.insta === insta) return true;
+      if (nameKey && e.nameKey && e.nameKey === nameKey) return true;
+    }
+    return false;
+  }
+  function pushLocalFollow(name, nameKey, phone, insta) {
+    var list = followList();
+    list.push({ name: name, nameKey: nameKey, phone: phone, insta: insta, at: String(new Date().getTime()) });
+    safeStoreSet(FOLLOW_KEY, list);
+  }
+  function clearFollowInputs() {
+    if ($("followName")) $("followName").value = "";
+    if ($("followPhone")) $("followPhone").value = "";
+    if ($("followInsta")) $("followInsta").value = "";
+  }
   function submitFollow() {
     var nameRaw = $("followName") ? $("followName").value : "";
     var phoneRaw = $("followPhone") ? $("followPhone").value : "";
@@ -2508,23 +2672,41 @@
     var phoneTrim = String(phoneRaw == null ? "" : phoneRaw).trim();
     if (phoneTrim && !validMobile(phone)) { fail("شماره موبایل معتبر نیست — مثل ۰۹۱۲۳۴۵۶۷۸۹."); return; }
     var insta = normInsta(instaRaw);
-    var list = followList();
-    var dup = false;
-    for (var i = 0; i < list.length; i++) {
-      var e = list[i] || {};
-      if (phoneTrim && e.phone && e.phone === phone) dup = true;
-      if (insta && e.insta && e.insta === insta) dup = true;
-      if (nameKey && e.nameKey && e.nameKey === nameKey) dup = true;
-    }
     if (err) { err.hidden = true; err.textContent = ""; }
-    if (dup) { followResultKind = "refuse"; renderFollowResult(); return; }
-    list.push({ name: name, nameKey: nameKey, phone: phoneTrim ? phone : "", insta: insta, at: String(new Date().getTime()) });
-    safeStoreSet(FOLLOW_KEY, list);
-    followResultKind = "ok";
-    renderFollowResult();
-    if ($("followName")) $("followName").value = "";
-    if ($("followPhone")) $("followPhone").value = "";
-    if ($("followInsta")) $("followInsta").value = "";
+    if (followBusy) return;
+    followBusy = true;
+    var phoneNorm = phoneTrim ? phone : "";
+    panelJsonp("publicFollowSubmit", { name: name, phone: phoneNorm, instagram: insta }, function (jerr, payload) {
+      followBusy = false;
+      if (!jerr && payload && payload.ok === true) {
+        if (payload.duplicate === true) {
+          followResultKind = "refuse";
+          renderFollowResult();
+          return;
+        }
+        pushLocalFollow(name, nameKey, phoneNorm, insta);
+        followResultKind = "ok";
+        renderFollowResult();
+        clearFollowInputs();
+        return;
+      }
+      if (!jerr && payload && payload.ok === false) {
+        if (payload.error === "invalid_phone") fail("شماره موبایل معتبر نیست — مثل ۰۹۱۲۳۴۵۶۷۸۹.");
+        else if (payload.error === "name_required") fail("لطفاً نام و نام خانوادگی را وارد کن.");
+        else fail("ثبت نشد؛ یک بار دیگر امتحان کن.");
+        return;
+      }
+      /* offline / timeout -> graceful fallback to the local cache + local duplicate rules */
+      if (localFollowDuplicate(phoneNorm, insta, nameKey)) {
+        followResultKind = "refuse";
+        renderFollowResult();
+        return;
+      }
+      pushLocalFollow(name, nameKey, phoneNorm, insta);
+      followResultKind = "ok";
+      renderFollowResult();
+      clearFollowInputs();
+    });
   }
 
   function quizPhoto(key, cross) {

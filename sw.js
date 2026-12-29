@@ -1,7 +1,7 @@
 /* گالری عطر آبان — offline-first service worker
-   v8: HTML navigations are network-first (fresh fixes when online), assets cache-first.
+   v9: HTML navigations are network-first (fresh fixes when online), assets cache-first.
    Cross-origin requests (e.g. the Apps Script publicCatalog JSONP) are never intercepted or cached. */
-const CACHE = 'aban-perfume-v8';
+const CACHE = 'aban-perfume-v9';
 const ASSETS = [
   './',
   './index.html',
