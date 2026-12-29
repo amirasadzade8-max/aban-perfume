@@ -945,22 +945,6 @@
     background: #FDF6E7; color: #6E5220; border: 1px solid #E9D3A4;
     display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
   }
-  .stamp-dev-btn {
-    border: 1px dashed #B8934C; background: transparent; color: #6E5220; border-radius: var(--r-pill);
-    min-height: 36px; padding: 0 12px; font-size: 12px; font-weight: 650;
-  }
-
-  .preview-note {
-    margin: 16px 4px 0; font-size: 11.5px; line-height: 1.75; color: #A9C6C0; text-align: center;
-  }
-  .preview-foot { display: flex; flex-direction: column; align-items: center; gap: 3px; margin-top: 18px; }
-  .preview-reset {
-    border: none; background: transparent; color: #8AA5BA; font-size: 12px; font-weight: 600;
-    min-height: 40px; padding: 0 10px; text-decoration: underline; text-underline-offset: 3px;
-  }
-  .preview-reset:active { color: #FFFFFF; }
-  .preview-reset-tag { font-size: 10.5px; color: #7B93A8; }
-
   .follow-hero {
     display: flex; align-items: center; gap: 12px; border-radius: var(--r-card); padding: 14px 14px;
     background: linear-gradient(140deg, #C13584 0%, #8A3CC4 52%, #4F5BD5 100%); color: #FFFFFF;
@@ -1206,7 +1190,7 @@
   </div>
 </section>
 
-<!-- باشگاه مشتریان — loyalty club UI preview -->
+<!-- باشگاه مشتریان -->
 <section class="sub-view" id="loyaltyView" hidden aria-label="باشگاه مشتریان">
   <div class="sub-inner">
     <div class="sub-bar">
@@ -1229,7 +1213,6 @@
         <label class="field" for="loyaltyPhone">
           <span class="field-label">شماره موبایل <span class="field-opt">اختیاری</span></span>
           <input class="field-input" id="loyaltyPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" dir="ltr">
-          <span class="field-hint">برای قفل تخفیف یک‌بارمصرف بهتر است وارد شود</span>
         </label>
         <label class="field" for="loyaltyName">
           <span class="field-label">نام و نام خانوادگی <span class="field-req">اجباری</span></span>
@@ -1262,15 +1245,10 @@
       </div>
     </div>
 
-    <p class="preview-note">نسخه پیش‌نمایش ظاهری روی مینی‌اپ — پس از تأیید، به پنل مدیریت و گوگل‌شیت شما وصل می‌شود.</p>
-    <div class="preview-foot">
-      <button class="preview-reset" id="loyaltyReset" type="button">تنظیم مجدد پیش‌نمایش</button>
-      <span class="preview-reset-tag">فقط برای تست ظاهر</span>
-    </div>
   </div>
 </section>
 
-<!-- تخفیف فالو اینستا — one-time follow discount UI preview -->
+<!-- تخفیف فالو اینستا — one-time follow discount -->
 <section class="sub-view" id="followView" hidden aria-label="تخفیف فالو اینستا">
   <div class="sub-inner">
     <div class="sub-bar">
@@ -1287,7 +1265,7 @@
       </span>
       <div class="follow-hero-text">
         <h2 class="follow-h2">تخفیف فالو اینستا</h2>
-        <p class="follow-lead">فقط یک‌بار برای هر نفر — پیج ما را فالو کن و تخفیفت را بگیر.</p>
+        <p class="follow-lead">پیج ما را فالو کن و تخفیفت را بگیر.</p>
       </div>
     </div>
 
@@ -1316,7 +1294,6 @@
           <label class="field" for="followPhone">
             <span class="field-label">شماره موبایل <span class="field-opt">اختیاری</span></span>
             <input class="field-input" id="followPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" dir="ltr">
-            <span class="field-hint">برای جلوگیری از دریافت دوباره لازم است</span>
           </label>
           <label class="field" for="followName">
             <span class="field-label">نام و نام خانوادگی <span class="field-req">اجباری</span></span>
@@ -1333,8 +1310,6 @@
     </div>
 
     <div class="follow-result" id="followResult" role="status" hidden></div>
-
-    <p class="preview-note">پیش‌نمایش ظاهری — پس از تأیید به شیت اصلی وصل می‌شود</p>
   </div>
 </section>
 
@@ -2296,7 +2271,7 @@
   }
 
   /* ================= زیرصفحه‌های خانه: باشگاه مشتریان + تخفیف فالو اینستا =================
-     UI preview only — everything is kept locally under aban_ui_preview_* keys in localStorage. */
+     Everything is kept locally under aban_ui_preview_* keys in localStorage. */
   var LOYALTY_KEY = "aban_ui_preview_loyalty";
   var FOLLOW_KEY = "aban_ui_preview_follow";
   var currentSubView = null;
@@ -2430,10 +2405,6 @@
       if (loyaltyNotice) {
         notice.hidden = false;
         notice.appendChild(make("span", "stamp-notice-text", loyaltyNotice));
-        var dev = make("button", "stamp-dev-btn", "ثبت مهر بعدی (تست ظاهر)");
-        dev.type = "button";
-        dev.addEventListener("click", function () { devAddStamp(); });
-        notice.appendChild(dev);
       } else {
         notice.hidden = true;
       }
@@ -2473,15 +2444,6 @@
     loyaltyNotice = null;
     renderLoyalty();
   }
-  function devAddStamp() {
-    var prof = loyaltyProfile();
-    if (!prof || prof.stamps >= 4) return;
-    prof.stamps += 1;
-    prof.lastStampDay = todayKey();
-    saveLoyalty(prof);
-    loyaltyNotice = null;
-    renderLoyalty();
-  }
   function redeemLoyalty() {
     var prof = loyaltyProfile();
     if (!prof || prof.stamps < 4) return;
@@ -2491,7 +2453,7 @@
     loyaltyNotice = null;
     renderLoyalty();
   }
-  function loyaltyResetPreview() {
+  function loyaltyClearProfile() {
     safeStoreRemove(LOYALTY_KEY);
     loyaltyNotice = null;
     if ($("loyaltyName")) $("loyaltyName").value = "";
@@ -2518,7 +2480,6 @@
     var body = make("div", "fr-body");
     if (ok) {
       body.appendChild(make("div", "fr-title", "درخواست تخفیف فالو ثبت شد — پس از تأیید در مغازه اعمال می‌شود"));
-      body.appendChild(make("div", "fr-sub", "درصد تخفیف (۱۵٪ تا ۲۰٪) را از پنل مدیریت تعیین می‌کنی."));
     } else {
       body.appendChild(make("div", "fr-title", "شما قبلاً فالو کردید و شامل این تخفیف نیستید"));
       body.appendChild(make("div", "fr-sub", "آنفالو و فالو دوباره این وضعیت را تغییر نمی‌دهد."));
@@ -3111,8 +3072,7 @@
   $("loyaltyBack").addEventListener("click", function () { showTab("home"); });
   $("followBack").addEventListener("click", function () { showTab("home"); });
   $("loyaltySave").addEventListener("click", saveLoyaltyProfile);
-  $("loyaltyReset").addEventListener("click", loyaltyResetPreview);
-  $("memberSwitch").addEventListener("click", loyaltyResetPreview);
+  $("memberSwitch").addEventListener("click", loyaltyClearProfile);
   $("stampBtn").addEventListener("click", function () {
     var prof = loyaltyProfile();
     if (prof && prof.stamps >= 4) redeemLoyalty();
